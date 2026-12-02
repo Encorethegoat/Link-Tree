@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENCORE // Admin Control Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <div class="retro-grid-bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="top-bar arcade-card">
+      <div class="brand-wrap">
+        <span class="beacon beacon--mint" aria-hidden="true"></span>
+        <span class="brand-text">ADMIN PORTAL // ENCORE</span>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="retro-btn retro-btn--sm">← PORTFOLIO</a>
+        <button id="theme-cycle-btn" class="retro-btn retro-btn--sm" type="button">
+          PALETTE: DAY
+        </button>
+        <button id="admin-lock-btn" class="retro-btn retro-btn--sm retro-btn--berry" type="button" hidden>
+          LOCK
+        </button>
+      </div>
+    </header>
+
+    <!-- Passcode Gate (no password hint or default shown anywhere) -->
+    <section id="gate-screen" class="gate-center">
+      <div class="arcade-card gate-box">
+        <div class="banner-strip">★ ADMIN ACCESS ★</div>
+        <p class="gate-copy">Enter your admin passcode to inspect visitors, devices, and notes.</p>
+        <form id="gate-form" class="gate-form">
+          <label for="gate-password" class="input-label">PASSCODE</label>
+          <input
+            id="gate-password"
+            type="password"
+            class="retro-input"
+            placeholder="Enter passcode"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="retro-btn retro-btn--mint">ENTER</button>
+        </form>
+        <p id="gate-error" class="msg-error" hidden>Invalid passcode.</p>
+      </div>
+    </section>
+
+    <!-- Protected Admin Console -->
+    <main id="console-screen" class="console-wrap" hidden>
+      <div class="tab-strip">
+        <button class="retro-btn tab-trigger is-active" data-section="overview" type="button">OVERVIEW</button>
+        <button class="retro-btn tab-trigger" data-section="visitors" type="button">VISITORS &amp; DEVICES</button>
+        <button class="retro-btn tab-trigger" data-section="notes" type="button">NOTES &amp; LINKS</button>
+        <button class="retro-btn tab-trigger" data-section="security" type="button">PASSCODE</button>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section id="sec-overview" class="sec-panel is-active">
+        <div class="kpi-grid">
+          <div class="arcade-card kpi-card">
+            <span class="kpi-label">TOTAL VISITS</span>
+            <span class="kpi-num" id="kpi-visits">0</span>
+          </div>
+          <div class="arcade-card kpi-card">
+            <span class="kpi-label">UNIQUE DEVICES</span>
+            <span class="kpi-num" id="kpi-devices">0</span>
+          </div>
+          <div class="arcade-card kpi-card">
+            <span class="kpi-label">PINNED NOTES</span>
+            <span class="kpi-num" id="kpi-notes">0</span>
+          </div>
+          <div class="arcade-card kpi-card">
+            <span class="kpi-label">LIVE LINKS</span>
+            <span class="kpi-num">5</span>
+          </div>
+        </div>
+
+        <div class="arcade-card panel-box">
+          <div class="card-header-row">
+            <h2>QUICK CONTROLS</h2>
+            <span class="hud-pill">READY</span>
+          </div>
+          <p class="panel-text">
+            Record a device visit snapshot right now, export visitor logs as CSV, or jump straight to the
+            device table.
+          </p>
+          <div class="btn-row">
+            <button id="snap-now-btn" class="retro-btn retro-btn--mint" type="button">+ LOG DEVICE NOW</button>
+            <button id="jump-visitors-btn" class="retro-btn retro-btn--sun" type="button">VIEW LOGS →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISITORS & DEVICES -->
+      <section id="sec-visitors" class="sec-panel">
+        <div class="arcade-card panel-box">
+          <div class="card-header-row card-header-row--wrap">
+            <div>
+              <h2>DEVICES &amp; VISITORS LOG</h2>
+              <p class="panel-text">Shows each recorded visit time (IST), device/OS, browser/screen, IP/city, and device ID.</p>
+            </div>
+            <div class="btn-row">
+              <input
+                id="log-filter"
+                type="search"
+                class="retro-input retro-input--sm"
+                placeholder="Filter device, OS, IP..."
+              />
+              <button id="csv-export-btn" class="retro-btn retro-btn--sm retro-btn--sun" type="button">EXPORT CSV</button>
+              <button id="wipe-logs-btn" class="retro-btn retro-btn--sm retro-btn--berry" type="button">CLEAR LOGS</button>
+            </div>
+          </div>
+
+          <div class="table-box">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>TIME VISITED (IST)</th>
+                  <th>DEVICE &amp; OS</th>
+                  <th>BROWSER / SCREEN</th>
+                  <th>IP / LOCATION</th>
+                  <th>DEVICE ID &amp; VISITS</th>
+                </tr>
+              </thead>
+              <tbody id="admin-logs-body">
+                <tr>
+                  <td colspan="6" class="empty-td">No visits logged yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTES & LINKS -->
+      <section id="sec-notes" class="sec-panel">
+        <div class="two-cols">
+          <div class="arcade-card panel-box">
+            <div class="card-header-row">
+              <h2>ADMIN NOTES</h2>
+              <span class="hud-pill">LOCAL</span>
+            </div>
+            <form id="admin-note-form" class="col-form">
+              <input
+                id="admin-note-input"
+                type="text"
+                class="retro-input"
+                placeholder="Add a reminder or note..."
+                maxlength="140"
+                required
+              />
+              <button type="submit" class="retro-btn retro-btn--mint">+ ADD NOTE</button>
+            </form>
+            <ul id="admin-notes-list" class="note-stack"></ul>
+          </div>
+
+          <div class="arcade-card panel-box">
+            <div class="card-header-row">
+              <h2>ACTIVE LINKS</h2>
+              <span class="hud-pill">05</span>
+            </div>
+            <ul class="quick-links">
+              <li><a href="https://www.youtube.com/@MARATHI_ESPORTS_COMMUNITY_01" target="_blank" rel="noopener noreferrer">Marathi Esports Community (YouTube) ↗</a></li>
+              <li><a href="https://ashfire.onrender.com" target="_blank" rel="noopener noreferrer">AshFire Live Project ↗</a></li>
+              <li><a href="https://github.com/Encorethegoat" target="_blank" rel="noopener noreferrer">GitHub // Encorethegoat ↗</a></li>
+              <li><a href="https://www.instagram.com/encoredagain/" target="_blank" rel="noopener noreferrer">Instagram // @encoredagain ↗</a></li>
+              <li><a href="https://www.linkedin.com/in/soham-chaudhari-660852356/" target="_blank" rel="noopener noreferrer">LinkedIn // Soham Chaudhari ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSCODE UPDATE -->
+      <section id="sec-security" class="sec-panel">
+        <div class="arcade-card panel-box">
+          <div class="card-header-row">
+            <h2>UPDATE PASSCODE</h2>
+            <span class="hud-pill">AUTH</span>
+          </div>
+          <form id="passcode-update-form" class="col-form">
+            <label for="updated-passcode" class="input-label">NEW PASSCODE</label>
+            <input
+              id="updated-passcode"
+              type="password"
+              class="retro-input"
+              placeholder="Enter new passcode"
+              autocomplete="new-password"
+              required
+            />
+            <button type="submit" class="retro-btn retro-btn--mint">SAVE PASSCODE</button>
+            <p id="passcode-saved-msg" class="msg-ok" hidden>Passcode updated.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar arcade-card">
+      <span>ENCORE ADMIN CONSOLE • 2D RETRO V2</span>
+      <a href="index.html" class="tiny-admin-link">home</a>
+    </footer>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
